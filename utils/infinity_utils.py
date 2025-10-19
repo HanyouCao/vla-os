@@ -2444,7 +2444,8 @@ class SelfAttention(nn.Module):
         """
         # x: fp32
         B, L, C = x.shape
-        
+        # hanyou:
+        # x = x.to(torch.bfloat16)
         # qkv: amp, bf16
         qkv = F.linear(input=x, weight=self.mat_qkv.weight, bias=torch.cat((self.q_bias, self.zero_k_bias, self.v_bias))).view(B, L, 3, self.num_heads, self.head_dim)  # BL3Hc
         q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(dim=0); L_dim = 2   # q or k or v: all are shaped in (B:batch_size, H:heads, L:seq_len, c:head_dim)

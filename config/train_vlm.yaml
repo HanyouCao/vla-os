@@ -1,4 +1,5 @@
 seed: 42
+hf_token: .hf_token
 run_root_dir: runs
 wandb_project: qwen-vlm
 wandb_entity: null
@@ -22,9 +23,9 @@ model:
 training:
   stage: finetune
   epochs: 2
-  max_steps: null
-  global_batch_size: 32
-  per_device_batch_size: 4
+  max_steps: 20000
+  global_batch_size: 2
+  per_device_batch_size: 1
   learning_rate: 2e-5
   weight_decay: 0.1
   max_grad_norm: 1.0

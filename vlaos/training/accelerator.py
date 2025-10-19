@@ -366,7 +366,8 @@ class AcceleratorStrategy(ABC):
                 # since there is no terminate sign for iteratable Dataset, we need to check the global step manually
                 if (terminate := (self.max_steps is not None and metrics.global_step >= self.max_steps)) or epoch > previous_epoch or metrics.global_step == 1 or (metrics.global_step + 1) % save_step == 0:
                     self.save_checkpoint(
-                        metrics.run_dir, metrics.global_step, epoch, self.accelerator.gather(loss).mean().item(), only_trainable=False)
+                        metrics.run_dir, metrics.global_step, epoch, self.accelerator.gather(loss).mean().item())
+                        # metrics.run_dir, metrics.global_step, epoch, self.accelerator.gather(loss).mean().item(), only_trainable=False)
                     dist.barrier()
                     del loss
                     torch.cuda.empty_cache()

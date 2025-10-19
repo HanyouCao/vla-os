@@ -4,19 +4,22 @@ run_root_dir: runs
 wandb_project: vla
 resume_step: null
 resume_epoch: null
+# hanyou: add from here
+task_embedding_format: "bert"
+bddl_folder: LIBERO/libero/libero/bddl_files/ # use default path
 
 vla:
   paradigm: integrated
   load_from_checkpoint: false
-  checkpoint: null
+  checkpoint: runs/integrated+qwen-0_5b-libero-10+stage-full-finetune+x42+bc--image_aug+visual_planning+implicit/checkpoints/latest-checkpoint.pt
 
   # planning_heads: ["language_planning"]
-  # planning_heads: ["visual_planning"]
+  planning_heads: ["visual_planning"]
   # planning_heads: ["language_planning", "visual_planning"]
   # planning_heads: ["image_foresight_planning"]
   # planning_heads: ["language_planning", "image_foresight_planning"]
   # planning_heads: ["visual_planning", "image_foresight_planning"]
-  planning_heads: ["language_planning", "visual_planning", "image_foresight_planning"]
+  # planning_heads: ["language_planning", "visual_planning", "image_foresight_planning"]
   planning_mode: implicit
   # planning_mode: explicit
 
@@ -139,20 +142,24 @@ data:
   use_wrist_image: true
   use_proprio: true
   given_camera_views: null
+  max_word_len: 25
+  img_h: 128
+  img_w: 128
+  task_order_index: 0
 
 training:
   stage: full-finetune
   epochs: 50
-  max_steps: 150_000
-  global_batch_size: 48
-  per_device_batch_size: 6
+  max_steps: 5_000
+  global_batch_size: 2
+  per_device_batch_size: 1
   learning_rate: 1e-4
   weight_decay: 0.0
   max_grad_norm: 1.0
   lr_scheduler_type: constant
   warmup_ratio: 0.03
   sharding_strategy: full-shard
-  save_step: 10000
+  save_step: 5000
   training_algo: bc
   # training_algo: flow_matching
   skewed_timesteps: false

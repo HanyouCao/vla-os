@@ -338,11 +338,12 @@ def extract_radio_feature(model, image_processor, image, device, patch_size=16):
     
     return features
 
-def load_qwen25_tokenizer_and_model(device, load_from_cache=True, cache_dir="/home/gck/.cache/huggingface/hub"):
-    model_name = "Qwen/Qwen2.5-7B-Instruct"
+def load_qwen25_tokenizer_and_model(device, load_from_cache=True, cache_dir="/mnt/workspace/VLA-OS"):
+    # hanyou: change from 7B to 0.5B
+    model_name = "Qwen/Qwen2.5-0.5B"
     
     if load_from_cache:
-        print(f"Loading Qwen2.5-7B-Instruct model from local directory: {cache_dir}")
+        print(f"Loading Qwen2.5-0.5B-Instruct model from local directory: {cache_dir}")
         model = AutoModelForCausalLM.from_pretrained(
             model_name,
             cache_dir=cache_dir,

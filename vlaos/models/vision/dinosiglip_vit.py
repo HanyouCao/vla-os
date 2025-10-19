@@ -141,12 +141,16 @@ class DinoSigLIPViTBackbone(VisionBackbone):
 
     def forward(self, pixel_values: Dict[str, torch.Tensor]) -> torch.Tensor:
         """Runs the transformed image/pixel tensors through each vision backbone, returning concatenated patches."""
+        # dino_input = pixel_values['dino'].to(torch.bfloat16)
+        # dino_input = pixel_values['dino'].to(self.dino_featurizer.patch_embed.proj.weight.dtype)
         if self.image_sequence_len == 1:
             dino_patches = self.dino_featurizer(pixel_values['dino'])[0]
             siglip_patches = self.siglip_featurizer(pixel_values['siglip'])[0]
         else: 
             dino_patches = compute_sequence_patches(pixel_values['dino'], self.dino_featurizer, self.image_sequence_len)
+            # dino_patches = compute_sequence_patches(dino_input, self.dino_featurizer, self.image_sequence_len)
             siglip_patches = compute_sequence_patches(pixel_values['siglip'], self.siglip_featurizer, self.image_sequence_len)
+            # siglip_patches = compute_sequence_patches(dino_input, self.siglip_featurizer, self.image_sequence_len)
         return torch.cat([dino_patches, siglip_patches], dim=2) # [B, T*patch_num, patch_dim+patch_dim]
 
     @property

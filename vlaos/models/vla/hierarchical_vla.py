@@ -10,14 +10,16 @@ from vlaos.models.vla.image_foresight_head import ImageForesightPlanningHead
 from PIL import Image
 from utils.flow_matching_utils import skewed_timestep_sample
 from utils.flow_matching.path import CondOTProbPath
-from utils.model_utils import get_qwen_planning_input_ids_for_training
+# hanyou:
+# from utils.model_utils import get_qwen_planning_input_ids_for_training
 from copy import deepcopy
 from utils.utils import draw_visual_planning_on_img
 from utils.utils import load_qwen25_tokenizer_and_model, extract_qwen25_language_embedding
 from vlaos.models import DinoSigLIPViTBackbone
 from vlaos.models.vla.nn_utils import pad_and_make_mask
 from utils.three_d_tokenizer import Encoder
-
+from utils.planning_utils import get_qwen_planning_input_ids_for_training
+# hanyou:
 # Initialize Overwatch =>> Wraps `logging.Logger`
 overwatch = initialize_overwatch(__name__)
 
@@ -39,7 +41,7 @@ class HierarchicalVLA(nn.Module):
         
         self.cfg = cfg
         self.vlm = vlm
-        self.vlm.freeze_backbone("freeze")
+        self.vlm.freeze_backbones("freeze")
         self.training_algo = training_algo
         if self.training_algo == "flow_matching":
             self.path = CondOTProbPath()
@@ -47,6 +49,8 @@ class HierarchicalVLA(nn.Module):
         
         self.action_head = LowLevelActionHead(
             cfg=cfg, 
+            # hanyou:
+            llm_emb_dim=896,
             num_layers=self.vlm.llm_backbone.llm.config.num_hidden_layers,
             language_planning="language_planning" in self.cfg.planning_heads,
             visual_planning="visual_planning" in self.cfg.planning_heads,
